@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Componentes</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Teste de Componentes</h1>
+
+        <!-- Teste de Botões -->
+        <section class="mb-xl">
+            <h2>Botões</h2>
+            <div class="row">
+                <div class="col">
+                    <button class="btn-primary">Botão Principal</button>
+                    <button class="btn-secondary">Botão Secundário</button>
+                    <button class="btn-outline">Botão Outline</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teste de Cards -->
+        <section class="mb-xl">
+            <h2>Cards</h2>
+            <div class="row">
+                <div class="col-3">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h3>Patrimônio Total</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="money-value money-positive">R$ 847.293</div>
+                            <p>+8.3% este ano</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card card-warning">
+                        <div class="card-header">
+                            <h3>Reserva Emergência</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="money-value">R$ 15.000</div>
+                            <p>Faltam R$ 8.400</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Objetivos</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>3 metas ativas</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teste de Formulário -->
+        <section class="mb-xl">
+            <h2>Formulários</h2>
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label">Nome do Investimento</label>
+                        <input type="text" class="form-input" placeholder="Ex: Poupança Banco X">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Investimento</label>
+                        <select class="form-select">
+                            <option>Selecione...</option>
+                            <option>CDB</option>
+                            <option>Tesouro Direto</option>
+                            <option>Poupança</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">
+                            <div class="form-group">
+                                <label class="form-label">Valor</label>
+                                <input type="text" class="form-input" placeholder="R$ 10.000">
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <div class="form-group">
+                                <label class="form-label">Taxa (%)</label>
+                                <input type="text" class="form-input" placeholder="12,5">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-primary">Adicionar Investimento</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teste de Alertas -->
+        <section class="mb-xl">
+            <h2>Alertas</h2>
+            <div class="alert alert-success">
+                <strong>Sucesso!</strong> Investimento adicionado com sucesso.
+            </div>
+            <div class="alert alert-warning">
+                <strong>Atenção!</strong> Pote de diversão acima do limite este mês.
+            </div>
+            <div class="alert alert-danger">
+                <strong>Problema!</strong> Objetivos excedem capacidade de poupança.
+            </div>
+        </section>
+
+        <!-- Teste de Tabela -->
+        <section class="mb-xl">
+            <h2>Tabela</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Investimento</th>
+                        <th>Valor</th>
+                        <th>Taxa</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Poupança</td>
+                        <td class="money-value">R$ 15.000</td>
+                        <td>0,5% a.a.</td>
+                        <td><span class="badge badge-warning">Baixo Rendimento</span></td>
+                    </tr>
+                    <tr>
+                        <td>CDB</td>
+                        <td class="money-value">R$ 45.000</td>
+                        <td>12,0% a.a.</td>
+                        <td><span class="badge badge-success">Bom</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+</body>
+</html>

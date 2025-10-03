@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 3 - Seus Gastos por Pote</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        .pote-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .pote-section {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .pote-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .pote-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--primary-navy);
+            color: white;
+        }
+
+        .pote-info {
+            flex: 1;
+        }
+
+        .pote-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .pote-budget {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .pote-status {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-lg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .status-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .status-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .gastos-form {
+            background: var(--bg-main);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-row {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: end;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .gastos-lista {
+            background: var(--bg-main);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-md);
+        }
+
+        .gasto-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm);
+            border-bottom: 1px solid #eee;
+        }
+
+        .gasto-item:last-child {
+            border-bottom: none;
+        }
+
+        .gasto-descricao {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .gasto-valor {
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .btn-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: var(--spacing-xs);
+            border-radius: var(--border-radius-lg);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition-normal);
+        }
+
+        .btn-remove:hover {
+            opacity: 0.8;
+        }
+
+        .progress-container {
+            margin: var(--spacing-sm) 0;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-xs);
+            font-size: 0.9rem;
+        }
+
+        .dashboard {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            margin: var(--spacing-xl) 0;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .stat-card {
+            background: var(--bg-main);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .dashboard-pote {
+            background: var(--bg-main);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            border-left: 4px solid var(--primary-navy);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .form-row .form-group {
+                margin-bottom: var(--spacing-sm);
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="step-header">
+            <h1>3/5 - Seus Gastos por Pote</h1>
+            <p class="step-description">Mapeie seus gastos reais em cada pote para comparar com o planejado</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%"></div>
+            </div>
+        </header>
+
+        <!-- Overview dos Potes -->
+        <section class="pote-overview" id="potesOverview">
+            <!-- Será preenchido pelo JavaScript -->
+        </section>
+
+        <!-- Seções dos Potes -->
+        <main id="potesContainer">
+            <!-- Será preenchido pelo JavaScript -->
+        </main>
+
+        <!-- Dashboard de Comparação -->
+        <section class="dashboard">
+            <div class="dashboard-header">
+                <h2>📊 Dashboard de Comparação</h2>
+                <p>Visão geral dos seus gastos vs orçamento planejado</p>
+            </div>
+
+            <div class="dashboard-stats" id="dashboardStats">
+                <!-- Será preenchido pelo JavaScript -->
+            </div>
+
+            <div class="alert-success" id="dashboardAlert" style="display: none;">
+                <!-- Será preenchido pelo JavaScript -->
+            </div>
+
+            <div class="dashboard-grid" id="dashboardGrid">
+                <!-- Será preenchido pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Footer Navigation -->
+        <footer class="step-footer">
+            <button type="button" class="btn-outline" onclick="voltar()">
+                ← Voltar
+            </button>
+            <button type="button" class="btn-primary" onclick="proximo()">
+                Próximo →
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        // Configuração dos potes
+        const potesConfig = {
+            necessidades: { nome: 'Necessidades', icone: '🏠', percentual: 55, cor: '--primary-navy' },
+            diversao: { nome: 'Diversão', icone: '🎉', percentual: 10, cor: '--primary-gold' },
+            poupanca: { nome: 'Poupança', icone: '💰', percentual: 10, cor: '--primary-green' },
+            educacao: { nome: 'Educação', icone: '📚', percentual: 10, cor: '--primary-navy' },
+            investimentos: { nome: 'Investimentos', icone: '📈', percentual: 10, cor: '--primary-green' },
+            doacoes: { nome: 'Doações', icone: '❤️', percentual: 5, cor: '--danger' }
+        };
+
+        // Dados mockados para João
+        const dadosMockados = {
+            necessidades: [
+                { id: 1, descricao: 'Aluguel', valor: 2500 },
+                { id: 2, descricao: 'Supermercado', valor: 800 },
+                { id: 3, descricao: 'Transporte', valor: 400 },
+                { id: 4, descricao: 'Utilities (luz/água)', valor: 250 }
+            ],
+            diversao: [
+                { id: 5, descricao: 'Restaurantes', valor: 420 },
+                { id: 6, descricao: 'Cinema/Streaming', valor: 150 },
+                { id: 7, descricao: 'Hobbies', valor: 180 }
+            ],
+            poupanca: [
+                { id: 8, descricao: 'Reserva emergência', valor: 300 }
+            ],
+            educacao: [
+                { id: 9, descricao: 'Curso online', valor: 200 },
+                { id: 10, descricao: 'Livros', valor: 80 }
+            ],
+            investimentos: [
+                { id: 11, descricao: 'CDB mensal', valor: 500 },
+                { id: 12, descricao: 'Tesouro SELIC', valor: 200 }
+            ],
+            doacoes: [
+                { id: 13, descricao: 'Igreja', valor: 100 },
+                { id: 14, descricao: 'ONG local', valor: 50 }
+            ]
+        };
+
+        // Estado da aplicação
+        let renda = 8500;
+        let gastos = {};
+        let proximoId = 15;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarDados();
+            renderizarPagina();
+        });
+
+        function carregarDados() {
+            // Carregar configuração dos potes do step2
+            const configSalva = localStorage.getItem('potesConfig');
+            if (configSalva) {
+                const config = JSON.parse(configSalva);
+                renda = config.renda || 8500;
+                // Atualizar percentuais se houver configuração salva
+                Object.keys(potesConfig).forEach(pote => {
+                    if (config.potes && config.potes[pote]) {
+                        potesConfig[pote].percentual = config.potes[pote].percentual;
+                    }
+                });
+            }
+
+            // Carregar gastos salvos ou usar dados mockados
+            const gastosSalvos = localStorage.getItem('gastosReais');
+            if (gastosSalvos) {
+                gastos = JSON.parse(gastosSalvos);
+            } else {
+                gastos = dadosMockados;
+                salvarGastos();
+            }
+        }
+
+        function salvarGastos() {
+            gastos.dataAtualizacao = Date.now();
+            localStorage.setItem('gastosReais', JSON.stringify(gastos));
+        }
+
+        function renderizarPagina() {
+            renderizarOverview();
+            renderizarPotes();
+            renderizarDashboard();
+        }
+
+        function renderizarOverview() {
+            const container = document.getElementById('potesOverview');
+            container.innerHTML = Object.keys(potesConfig).map(poteKey => {
+                const pote = potesConfig[poteKey];
+                const orcamento = (renda * pote.percentual / 100);
+                const gastosReais = calcularTotalPote(poteKey);
+                const percentual = orcamento > 0 ? (gastosReais / orcamento * 100) : 0;
+                const status = getStatusPote(percentual);
+
+                return `
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="pote-header">
+                                <div class="pote-icon">${pote.icone}</div>
+                                <div class="pote-info">
+                                    <h3 class="pote-name">${pote.nome}</h3>
+                                    <p class="pote-budget">Orçamento: ${formatarMoeda(orcamento)}</p>
+                                </div>
+                                <span class="pote-status ${status.class}">${status.text}</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-text">
+                                    <span>Gasto: ${formatarMoeda(gastosReais)}</span>
+                                    <span>${Math.round(percentual)}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${Math.min(percentual, 100)}%; background: ${status.color}"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderizarPotes() {
+            const container = document.getElementById('potesContainer');
+            container.innerHTML = Object.keys(potesConfig).map(poteKey => {
+                const pote = potesConfig[poteKey];
+                const orcamento = (renda * pote.percentual / 100);
+                const gastosReais = calcularTotalPote(poteKey);
+                const percentual = orcamento > 0 ? (gastosReais / orcamento * 100) : 0;
+                const status = getStatusPote(percentual);
+
+                return `
+                    <section class="pote-section">
+                        <div class="pote-header">
+                            <div class="pote-icon">${pote.icone}</div>
+                            <div class="pote-info">
+                                <h3 class="pote-name">${pote.nome}</h3>
+                                <p class="pote-budget">Orçamento: ${formatarMoeda(orcamento)}</p>
+                            </div>
+                            <span class="pote-status ${status.class}">${status.text}</span>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-text">
+                                <span>Gastos: ${formatarMoeda(gastosReais)}</span>
+                                <span>${Math.round(percentual)}% usado</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${Math.min(percentual, 100)}%; background: ${status.color}"></div>
+                            </div>
+                        </div>
+
+                        <div class="gastos-form">
+                            <h4>Adicionar Gasto</h4>
+                            <form onsubmit="adicionarGasto(event, '${poteKey}')">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="desc-${poteKey}">Descrição</label>
+                                        <input type="text" id="desc-${poteKey}" class="form-input" 
+                                               placeholder="Ex: Aluguel, Cinema..." required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="valor-${poteKey}">Valor Mensal</label>
+                                        <input type="number" id="valor-${poteKey}" class="form-input" 
+                                               placeholder="0,00" step="0.01" min="0.01" required>
+                                    </div>
+                                    <button type="submit" class="btn-primary">
+                                        Adicionar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="gastos-lista">
+                            <h4>Gastos Cadastrados</h4>
+                            <div id="lista-${poteKey}">
+                                ${renderizarListaGastos(poteKey)}
+                            </div>
+                        </div>
+
+                        ${renderizarAlertas(poteKey, percentual, orcamento, gastosReais)}
+                    </section>
+                `;
+            }).join('');
+        }
+
+        function renderizarListaGastos(poteKey) {
+            const gastosLista = gastos[poteKey] || [];
+            if (gastosLista.length === 0) {
+                return '<p class="text-secondary">Nenhum gasto cadastrado ainda.</p>';
+            }
+
+            return gastosLista.map(gasto => `
+                <div class="gasto-item">
+                    <div>
+                        <div class="gasto-descricao">${gasto.descricao}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                        <span class="gasto-valor">${formatarMoeda(gasto.valor)}</span>
+                        <button class="btn-remove" onclick="removerGasto('${poteKey}', ${gasto.id})" 
+                                title="Remover gasto">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderizarAlertas(poteKey, percentual, orcamento, gastosReais) {
+            let alerta = '';
+            
+            if (percentual > 100) {
+                const excesso = gastosReais - orcamento;
+                alerta = `
+                    <div class="alert-danger">
+                        ⚠️ <strong>Atenção!</strong> Você está gastando ${formatarMoeda(excesso)} a mais que o planejado neste pote.
+                    </div>
+                `;
+            } else if (percentual < 50 && gastosReais > 0) {
+                const disponivel = orcamento - gastosReais;
+                alerta = `
+                    <div class="alert-success">
+                        💡 <strong>Oportunidade!</strong> Você ainda tem ${formatarMoeda(disponivel)} disponível para alocar neste pote.
+                    </div>
+                `;
+            } else if (gastosReais === 0) {
+                alerta = `
+                    <div class="alert-warning">
+                        📝 <strong>Considere adicionar gastos</strong> para ter uma visão completa deste pote.
+                    </div>
+                `;
+            }
+
+            return alerta;
+        }
+
+        function renderizarDashboard() {
+            const totalOrcado = renda;
+            const totalGasto = Object.keys(potesConfig).reduce((total, pote) => {
+                return total + calcularTotalPote(pote);
+            }, 0);
+            const sobra = totalOrcado - totalGasto;
+
+            // Stats
+            document.getElementById('dashboardStats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${formatarMoeda(totalOrcado)}</div>
+                    <div class="stat-label">Total Orçado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${formatarMoeda(totalGasto)}</div>
+                    <div class="stat-label">Total Gasto</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: ${sobra >= 0 ? 'var(--success)' : 'var(--danger)'}">${formatarMoeda(sobra)}</div>
+                    <div class="stat-label">${sobra >= 0 ? 'Sobra Mensal' : 'Déficit Mensal'}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${Math.round((totalGasto / totalOrcado) * 100)}%</div>
+                    <div class="stat-label">% do Orçamento Usado</div>
+                </div>
+            `;
+
+            // Alerta geral
+            const alertDiv = document.getElementById('dashboardAlert');
+            if (sobra > 0) {
+                alertDiv.className = 'alert-success';
+                alertDiv.innerHTML = `🎉 <strong>Parabéns!</strong> Você está gastando menos que o planejado! Sobra de ${formatarMoeda(sobra)} para investir ou distribuir entre os potes.`;
+                alertDiv.style.display = 'block';
+            } else if (sobra < 0) {
+                alertDiv.className = 'alert-danger';
+                alertDiv.innerHTML = `⚠️ <strong>Atenção!</strong> Você está gastando ${formatarMoeda(Math.abs(sobra))} a mais que sua renda. Revise seus gastos.`;
+                alertDiv.style.display = 'block';
+            } else {
+                alertDiv.style.display = 'none';
+            }
+
+            // Grid dos potes
+            document.getElementById('dashboardGrid').innerHTML = Object.keys(potesConfig).map(poteKey => {
+                const pote = potesConfig[poteKey];
+                const orcamento = (renda * pote.percentual / 100);
+                const gastosReais = calcularTotalPote(poteKey);
+                const percentual = orcamento > 0 ? (gastosReais / orcamento * 100) : 0;
+                const status = getStatusPote(percentual);
+
+                return `
+                    <div class="dashboard-pote" style="border-left-color: ${status.color}">
+                        <div style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm);">
+                            <span style="font-size: 1.2rem;">${pote.icone}</span>
+                            <strong>${pote.nome}</strong>
+                            <span class="badge-${status.badge}">${Math.round(percentual)}%</span>
+                        </div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                            ${formatarMoeda(gastosReais)} de ${formatarMoeda(orcamento)}
+                        </div>
+                        <div class="progress-bar" style="margin-top: var(--spacing-xs);">
+                            <div class="progress-fill" style="width: ${Math.min(percentual, 100)}%; background: ${status.color}"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function adicionarGasto(event, poteKey) {
+            event.preventDefault();
+            
+            const descInput = document.getElementById(`desc-${poteKey}`);
+            const valorInput = document.getElementById(`valor-${poteKey}`);
+            
+            const descricao = descInput.value.trim();
+            const valor = parseFloat(valorInput.value);
+
+            // Validações
+            if (!descricao) {
+                alert('Por favor, insira uma descrição para o gasto.');
+                return;
+            }
+
+            if (valor <= 0) {
+                alert('Por favor, insira um valor maior que zero.');
+                return;
+            }
+
+            // Verificar duplicatas
+            if (gastos[poteKey] && gastos[poteKey].find(g => g.descricao.toLowerCase() === descricao.toLowerCase())) {
+                alert('Já existe um gasto com essa descrição neste pote.');
+                return;
+            }
+
+            // Adicionar gasto
+            if (!gastos[poteKey]) {
+                gastos[poteKey] = [];
+            }
+
+            gastos[poteKey].push({
+                id: proximoId++,
+                descricao: descricao,
+                valor: valor
+            });
+
+            // Limpar formulário
+            descInput.value = '';
+            valorInput.value = '';
+
+            // Salvar e re-renderizar
+            salvarGastos();
+            renderizarPagina();
+        }
+
+        function removerGasto(poteKey, gastoId) {
+            if (confirm('Tem certeza que deseja remover este gasto?')) {
+                gastos[poteKey] = gastos[poteKey].filter(g => g.id !== gastoId);
+                salvarGastos();
+                renderizarPagina();
+            }
+        }
+
+        function calcularTotalPote(poteKey) {
+            if (!gastos[poteKey]) return 0;
+            return gastos[poteKey].reduce((total, gasto) => total + gasto.valor, 0);
+        }
+
+        function getStatusPote(percentual) {
+            // LÓGICA DAS CORES:
+            // 🟢 VERDE: < 80% (Abaixo do orçamento)
+            // 🟡 AMARELO: 80-100% (Dentro do orçamento) 
+            // 🔴 VERMELHO: > 100% (Acima do orçamento)
+            
+            if (percentual > 100) {
+                // 🔴 VERMELHO: > 100%
+                return {
+                    text: 'Acima do orçamento',
+                    class: 'status-danger',
+                    color: 'var(--danger)',
+                    badge: 'danger'
+                };
+            } else if (percentual >= 80) {
+                // 🟡 AMARELO: 80-100%
+                return {
+                    text: 'Dentro do orçamento',
+                    class: 'status-warning',
+                    color: 'var(--warning)',
+                    badge: 'warning'
+                };
+            } else {
+                // 🟢 VERDE: < 80%
+                return {
+                    text: 'Abaixo do orçamento',
+                    class: 'status-success',
+                    color: 'var(--success)',
+                    badge: 'success'
+                };
+            }
+        }
+
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+
+        function voltar() {
+            window.location.href = 'step2-potes.html';
+        }
+
+        function proximo() {
+            // Salvar dados antes de prosseguir
+            salvarGastos();
+            window.location.href = 'step4-obejetivos.html';
+        }
+    </script>
+</body>
+</html>

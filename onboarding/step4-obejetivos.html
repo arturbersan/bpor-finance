@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise dos Seus Objetivos - BPOR</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        .page-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-main) 0%, var(--bg-secondary) 100%);
+            padding: var(--responsive-padding);
+        }
+
+        .progress-section {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius-lg);
+            height: 8px;
+            overflow: hidden;
+            margin-top: var(--spacing-md);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-gold) 0%, var(--primary-green) 100%);
+            height: 100%;
+            transition: width var(--transition-normal);
+        }
+
+        .financial-summary {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-green) 100%);
+            color: white;
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .summary-item {
+            text-align: center;
+        }
+
+        .summary-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            display: block;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: var(--spacing-xs);
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .objective-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: transform var(--transition-normal);
+        }
+
+        .objective-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .objective-header {
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-gold) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .objective-icon {
+            font-size: 2rem;
+        }
+
+        .objective-body {
+            padding: var(--spacing-lg);
+        }
+
+        .objective-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-navy);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .viability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .badge-viable {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-strategic {
+            background: var(--primary-gold);
+            color: var(--primary-navy);
+        }
+
+        .badge-very-viable {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .objective-details {
+            list-style: none;
+            padding: 0;
+            margin: var(--spacing-md) 0;
+        }
+
+        .objective-details li {
+            padding: var(--spacing-xs) 0;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .objective-details li:last-child {
+            border-bottom: none;
+        }
+
+        .editable-field {
+            background: var(--bg-secondary);
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-sm);
+            margin-top: var(--spacing-xs);
+            width: 100%;
+        }
+
+        .strategy-simulator {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .strategy-tabs {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+
+        .strategy-tab {
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-md) var(--spacing-lg);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .strategy-tab.active {
+            background: var(--primary-navy);
+            color: white;
+            border-color: var(--primary-gold);
+        }
+
+        .strategy-content {
+            display: none;
+        }
+
+        .strategy-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, white 100%);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .timeline-year {
+            background: var(--primary-gold);
+            color: var(--primary-navy);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-gold) 100%);
+            color: white;
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .recommendation-card h3 {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.5rem;
+        }
+
+        .alert-contextual {
+            margin: var(--spacing-lg) 0;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            color: #0d47a1;
+        }
+
+        .alert-success {
+            background: #e8f5e8;
+            border-color: var(--success);
+            color: #2e7d32;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            border-color: var(--warning);
+            color: #ef6c00;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-2xl);
+        }
+
+        @media (max-width: 768px) {
+            .objectives-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .strategy-tabs {
+                flex-direction: column;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header com progresso -->
+        <div class="progress-section">
+            <h1 style="color: var(--primary-navy); text-align: center; margin-bottom: var(--spacing-md);">
+                4/5 - Análise dos Seus Objetivos
+            </h1>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+        </div>
+
+        <!-- Resumo Financeiro -->
+        <div class="financial-summary">
+            <h2 style="text-align: center; margin-bottom: var(--spacing-lg);">
+                📊 Sua Situação Financeira Atual
+            </h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="summary-value" id="capacidadePoupanca">R$ 2.370</span>
+                    <div class="summary-label">Sobra Mensal</div>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-value">R$ 315.000</span>
+                    <div class="summary-label">Patrimônio Atual</div>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-value">✅ VIÁVEL</span>
+                    <div class="summary-label">Status Geral</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Análise dos Objetivos -->
+        <h2 style="color: var(--primary-navy); margin-bottom: var(--spacing-xl);">
+            🎯 Análise de Viabilidade dos Seus Objetivos
+        </h2>
+
+        <div class="objectives-grid">
+            <!-- Objetivo 1: Casa Própria -->
+            <div class="objective-card">
+                <div class="objective-header">
+                    <span class="objective-icon">🏠</span>
+                    <div>
+                        <h3>Casa Própria</h3>
+                        <p>Seu maior sonho</p>
+                    </div>
+                </div>
+                <div class="objective-body">
+                    <div class="objective-value">R$ 300.000</div>
+                    <div class="viability-badge badge-viable">
+                        ✅ VIÁVEL com ajustes
+                    </div>
+                    
+                    <ul class="objective-details">
+                        <li><span>Entrada (20%):</span> <strong>R$ 60.000</strong></li>
+                        <li><span>Tempo para entrada:</span> <strong>25 meses</strong></li>
+                        <li><span>Financiamento:</span> <strong>R$ 1.600/mês</strong></li>
+                        <li><span>Sobra após financ.:</span> <strong>R$ 770/mês</strong></li>
+                    </ul>
+
+                    <div style="margin-top: var(--spacing-md);">
+                        <label class="form-label">Valor desejado:</label>
+                        <input type="number" class="editable-field" value="300000" data-objective="casa" data-field="valor">
+                        
+                        <label class="form-label">Prazo (meses):</label>
+                        <input type="number" class="editable-field" value="36" data-objective="casa" data-field="prazo">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objetivo 2: Curso de Inglês -->
+            <div class="objective-card">
+                <div class="objective-header">
+                    <span class="objective-icon">📚</span>
+                    <div>
+                        <h3>Curso de Inglês</h3>
+                        <p>Desenvolvimento pessoal</p>
+                    </div>
+                </div>
+                <div class="objective-body">
+                    <div class="objective-value">R$ 5.000</div>
+                    <div class="viability-badge badge-very-viable">
+                        🚀 MUITO VIÁVEL
+                    </div>
+                    
+                    <ul class="objective-details">
+                        <li><span>Tempo para juntar:</span> <strong>2,1 meses</strong></li>
+                        <li><span>Impacto na renda:</span> <strong>Oportunidades</strong></li>
+                        <li><span>Prioridade:</span> <strong>Alta</strong></li>
+                        <li><span>Status:</span> <strong>Faça imediatamente</strong></li>
+                    </ul>
+
+                    <div style="margin-top: var(--spacing-md);">
+                        <label class="form-label">Valor desejado:</label>
+                        <input type="number" class="editable-field" value="5000" data-objective="curso" data-field="valor">
+                        
+                        <label class="form-label">Prazo (meses):</label>
+                        <input type="number" class="editable-field" value="3" data-objective="curso" data-field="prazo">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objetivo 3: Empresa de Consultoria -->
+            <div class="objective-card">
+                <div class="objective-header">
+                    <span class="objective-icon">💼</span>
+                    <div>
+                        <h3>Empresa de Consultoria</h3>
+                        <p>Renda adicional</p>
+                    </div>
+                </div>
+                <div class="objective-body">
+                    <div class="objective-value">R$ 15.000</div>
+                    <div class="viability-badge badge-strategic">
+                        ⭐ ESTRATÉGICO - PRIORIZAR
+                    </div>
+                    
+                    <ul class="objective-details">
+                        <li><span>Investimento inicial:</span> <strong>R$ 15.000</strong></li>
+                        <li><span>Tempo para juntar:</span> <strong>6,3 meses</strong></li>
+                        <li><span>Retorno mensal:</span> <strong>+R$ 3.000</strong></li>
+                        <li><span>Impacto:</span> <strong>Acelera outros objetivos</strong></li>
+                    </ul>
+
+                    <div style="margin-top: var(--spacing-md);">
+                        <label class="form-label">Investimento inicial:</label>
+                        <input type="number" class="editable-field" value="15000" data-objective="empresa" data-field="valor">
+                        
+                        <label class="form-label">Retorno mensal esperado:</label>
+                        <input type="number" class="editable-field" value="3000" data-objective="empresa" data-field="retorno">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulador de Estratégias -->
+        <div class="strategy-simulator">
+            <h2 style="color: var(--primary-navy); margin-bottom: var(--spacing-lg);">
+                🎲 Simulador de Estratégias
+            </h2>
+            
+            <div class="strategy-tabs">
+                <div class="strategy-tab active" data-strategy="sequencial">
+                    <h4>Estratégia Sequencial</h4>
+                    <p>Um objetivo por vez</p>
+                </div>
+                <div class="strategy-tab" data-strategy="paralela">
+                    <h4>Estratégia Paralela</h4>
+                    <p>Múltiplos objetivos</p>
+                </div>
+                <div class="strategy-tab" data-strategy="empresa-primeiro">
+                    <h4>Empresa Primeiro</h4>
+                    <p>Priorizar renda</p>
+                </div>
+            </div>
+
+            <!-- Conteúdo Estratégia Sequencial -->
+            <div class="strategy-content active" data-strategy="sequencial">
+                <div class="timeline">
+                    <h4>📅 Timeline - Estratégia Sequencial</h4>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Ano 1</div>
+                        <div>
+                            <strong>Curso de Inglês</strong><br>
+                            Investimento: R$ 5.000 em 3 meses
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Ano 2</div>
+                        <div>
+                            <strong>Empresa de Consultoria</strong><br>
+                            Investimento: R$ 15.000 em 6 meses
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Ano 3-4</div>
+                        <div>
+                            <strong>Casa Própria</strong><br>
+                            Com renda aumentada (+R$ 3.000/mês)
+                        </div>
+                    </div>
+                </div>
+                <div class="alert-contextual alert-info">
+                    <strong>Timeline Total:</strong> 4 anos para todos os objetivos. Abordagem conservadora e segura.
+                </div>
+            </div>
+
+            <!-- Conteúdo Estratégia Paralela -->
+            <div class="strategy-content" data-strategy="paralela">
+                <div class="timeline">
+                    <h4>📅 Timeline - Estratégia Paralela</h4>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Ano 1</div>
+                        <div>
+                            <strong>Curso de Inglês Imediato</strong><br>
+                            R$ 5.000 + início da poupança para casa
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Ano 2</div>
+                        <div>
+                            <strong>Entrada da Casa + Empresa</strong><br>
+                            R$ 60.000 entrada + R$ 15.000 empresa
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Ano 3</div>
+                        <div>
+                            <strong>Estabilização</strong><br>
+                            Financiamento + renda extra consolidada
+                        </div>
+                    </div>
+                </div>
+                <div class="alert-contextual alert-warning">
+                    <strong>Timeline Total:</strong> 3 anos para todos objetivos. Requer disciplina financeira rigorosa.
+                </div>
+            </div>
+
+            <!-- Conteúdo Empresa Primeiro -->
+            <div class="strategy-content" data-strategy="empresa-primeiro">
+                <div class="timeline">
+                    <h4>📅 Timeline - Empresa Primeiro (RECOMENDADA)</h4>
+                    <div class="timeline-item">
+                        <div class="timeline-year">6 meses</div>
+                        <div>
+                            <strong>Empresa de Consultoria</strong><br>
+                            Investimento: R$ 15.000 → +R$ 3.000/mês
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Ano 1</div>
+                        <div>
+                            <strong>Curso + Aceleração</strong><br>
+                            R$ 5.000 curso + poupança turbinada (R$ 5.370/mês)
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Ano 2-3</div>
+                        <div>
+                            <strong>Casa Própria com Folga</strong><br>
+                            Entrada mais rápida + financiamento confortável
+                        </div>
+                    </div>
+                </div>
+                <div class="alert-contextual alert-success">
+                    <strong>Timeline Total:</strong> 2,5 anos para todos objetivos. Estratégia mais inteligente financeiramente.
+                </div>
+            </div>
+        </div>
+
+        <!-- Recomendação Inteligente -->
+        <div class="recommendation-card">
+            <h3>🎯 Nossa Recomendação Inteligente</h3>
+            <p>
+                Baseado na análise dos seus dados, <strong>recomendamos a Estratégia "Empresa Primeiro"</strong>. 
+                Priorizar a empresa de consultoria aumenta sua renda em R$ 3.000/mês, criando uma capacidade 
+                de poupança de R$ 5.370/mês e facilitando significativamente a realização dos outros objetivos.
+            </p>
+            <div style="margin-top: var(--spacing-lg);">
+                <button class="btn-primary" onclick="escolherEstrategia('empresa-primeiro')">
+                    ⭐ Escolher Esta Estratégia
+                </button>
+            </div>
+        </div>
+
+        <!-- Alertas Contextuais -->
+        <div id="alertasContextuais"></div>
+
+        <!-- Navegação -->
+        <div class="navigation-footer">
+            <button class="btn-outline" onclick="location.href='step3-custos.html'">
+                ← Voltar: Análise de Custos
+            </button>
+            <button class="btn-primary" onclick="prosseguir()">
+                Próximo: Proteção Financeira →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos objetivos
+        let objetivosData = {
+            capacidadePoupanca: 2370,
+            objetivos: {
+                casa: { valor: 300000, prazo: 36, prioridade: 2, tipo: 'financiamento' },
+                curso: { valor: 5000, prazo: 3, prioridade: 1, tipo: 'pagamento' },
+                empresa: { valor: 15000, prazo: 6, prioridade: 3, retorno: 3000, tipo: 'investimento' }
+            },
+            estrategiaEscolhida: null
+        };
+
+        // Carregar dados salvos
+        function carregarDados() {
+            // Carregar capacidade do step3
+            const custosData = JSON.parse(localStorage.getItem('custosAnalise') || '{}');
+            if (custosData.capacidadePoupanca) {
+                objetivosData.capacidadePoupanca = custosData.capacidadePoupanca;
+                document.getElementById('capacidadePoupanca').textContent = 
+                    `R$ ${custosData.capacidadePoupanca.toLocaleString('pt-BR')}`;
+            }
+
+            // Carregar objetivos do welcome
+            const welcomeData = JSON.parse(localStorage.getItem('userData') || '{}');
+            if (welcomeData.objetivos) {
+                // Atualizar com dados do usuário se disponível
+                console.log('Dados do usuário carregados:', welcomeData.objetivos);
+            }
+
+            calcularViabilidade();
+            atualizarAlertas();
+        }
+
+        // Calcular viabilidade dos objetivos
+        function calcularViabilidade() {
+            const capacidade = objetivosData.capacidadePoupanca;
+            
+            // Objetivo Casa
+            const casa = objetivosData.objetivos.casa;
+            const entradaCasa = casa.valor * 0.2; // 20% entrada
+            const tempoEntrada = Math.ceil(entradaCasa / capacidade);
+            const financiamento = casa.valor * 0.8;
+            const prestacao = financiamento / 240; // 20 anos
+            const sobraAposFinanciamento = capacidade - prestacao;
+
+            // Objetivo Curso
+            const curso = objetivosData.objetivos.curso;
+            const tempoCurso = Math.ceil(curso.valor / capacidade);
+
+            // Objetivo Empresa
+            const empresa = objetivosData.objetivos.empresa;
+            const tempoEmpresa = Math.ceil(empresa.valor / capacidade);
+
+            console.log('Viabilidade calculada:', {
+                casa: { entrada: entradaCasa, tempoEntrada, prestacao, sobra: sobraAposFinanciamento },
+                curso: { tempo: tempoCurso },
+                empresa: { tempo: tempoEmpresa }
+            });
+        }
+
+        // Gerenciar abas de estratégias
+        function initStrategyTabs() {
+            const tabs = document.querySelectorAll('.strategy-tab');
+            const contents = document.querySelectorAll('.strategy-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const strategy = tab.dataset.strategy;
+                    
+                    // Atualizar tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Atualizar conteúdo
+                    contents.forEach(c => c.classList.remove('active'));
+                    document.querySelector(`[data-strategy="${strategy}"].strategy-content`).classList.add('active');
+                });
+            });
+        }
+
+        // Campos editáveis
+        function initEditableFields() {
+            const fields = document.querySelectorAll('.editable-field');
+            
+            fields.forEach(field => {
+                field.addEventListener('change', () => {
+                    const objective = field.dataset.objective;
+                    const fieldName = field.dataset.field;
+                    const value = parseFloat(field.value);
+                    
+                    if (objetivosData.objetivos[objective]) {
+                        objetivosData.objetivos[objective][fieldName] = value;
+                        calcularViabilidade();
+                        atualizarAlertas();
+                    }
+                });
+            });
+        }
+
+        // Atualizar alertas contextuais
+        function atualizarAlertas() {
+            const alertContainer = document.getElementById('alertasContextuais');
+            const capacidade = objetivosData.capacidadePoupanca;
+            let alerts = [];
+
+            // Verificar capacidade
+            if (capacidade < 1000) {
+                alerts.push({
+                    type: 'warning',
+                    message: '⚠️ Capacidade de poupança baixa. Considere aumentar renda ou reduzir gastos.'
+                });
+            } else if (capacidade > 3000) {
+                alerts.push({
+                    type: 'info',
+                    message: '💡 Você tem boa capacidade de poupança. Pode ser mais agressivo nos objetivos.'
+                });
+            }
+
+            // Verificar conflitos
+            const totalMensal = Object.values(objetivosData.objetivos)
+                .reduce((sum, obj) => sum + (obj.valor / (obj.prazo || 12)), 0);
+            
+            if (totalMensal > capacidade * 1.2) {
+                alerts.push({
+                    type: 'warning',
+                    message: '⚠️ Os objetivos podem competir pelo mesmo orçamento. Considere ajustar prazos.'
+                });
+            } else {
+                alerts.push({
+                    type: 'success',
+                    message: '✅ Configuração equilibrada e realista para seus objetivos.'
+                });
+            }
+
+            // Renderizar alertas
+            alertContainer.innerHTML = alerts.map(alert => `
+                <div class="alert-contextual alert-${alert.type}">
+                    ${alert.message}
+                </div>
+            `).join('');
+        }
+
+        // Escolher estratégia
+        function escolherEstrategia(estrategia) {
+            objetivosData.estrategiaEscolhida = estrategia;
+            
+            // Feedback visual
+            document.querySelectorAll('.strategy-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-strategy="${estrategia}"]`).classList.add('active');
+            
+            // Salvar dados
+            salvarDados();
+            
+            // Notificação
+            const notification = document.createElement('div');
+            notification.className = 'alert-contextual alert-success';
+            notification.innerHTML = '✅ Estratégia escolhida com sucesso!';
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '1000';
+            notification.style.maxWidth = '300px';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Salvar dados
+        function salvarDados() {
+            const dataParaSalvar = {
+                ...objetivosData,
+                dataAnalise: new Date().toISOString()
+            };
+            
+            localStorage.setItem('objetivosAnalise', JSON.stringify(dataParaSalvar));
+            console.log('Dados dos objetivos salvos:', dataParaSalvar);
+        }
+
+        // Validações
+        function validarDados() {
+            const erros = [];
+            
+            if (objetivosData.capacidadePoupanca <= 0) {
+                erros.push('Capacidade de poupança deve ser maior que zero');
+            }
+            
+            Object.entries(objetivosData.objetivos).forEach(([nome, objetivo]) => {
+                if (objetivo.valor <= 0) {
+                    erros.push(`Valor do objetivo ${nome} deve ser maior que zero`);
+                }
+                if (objetivo.prazo <= 0) {
+                    erros.push(`Prazo do objetivo ${nome} deve ser maior que zero`);
+                }
+            });
+            
+            return erros;
+        }
+
+        // Prosseguir para próxima etapa
+        function prosseguir() {
+            const erros = validarDados();
+            
+            if (erros.length > 0) {
+                alert('Por favor, corrija os seguintes erros:\n' + erros.join('\n'));
+                return;
+            }
+            
+            // Salvar dados antes de prosseguir
+            salvarDados();
+            
+            // Ir para próxima página
+            location.href = 'step5-protecao.html';
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarDados();
+            initStrategyTabs();
+            initEditableFields();
+            
+            // Adicionar animações de entrada
+            const cards = document.querySelectorAll('.objective-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // Auto-save quando campos são editados
+            setInterval(salvarDados, 30000); // Salvar a cada 30 segundos
+        });
+
+        // Funções utilitárias
+        function formatMoney(value) {
+            return `R$ ${value.toLocaleString('pt-BR')}`;
+        }
+
+        function formatPeriod(months) {
+            if (months < 12) {
+                return `${months} ${months === 1 ? 'mês' : 'meses'}`;
+            } else {
+                const years = Math.floor(months / 12);
+                const remainingMonths = months % 12;
+                let result = `${years} ${years === 1 ? 'ano' : 'anos'}`;
+                if (remainingMonths > 0) {
+                    result += ` e ${remainingMonths} ${remainingMonths === 1 ? 'mês' : 'meses'}`;
+                }
+                return result;
+            }
+        }
+
+        // Analytics e feedback
+        function trackUserInteraction(action, data) {
+            console.log('User interaction:', action, data);
+            // Aqui você pode adicionar analytics reais
+        }
+
+        // Adicionar listeners para tracking
+        document.querySelectorAll('.strategy-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                trackUserInteraction('strategy_selected', tab.dataset.strategy);
+            });
+        });
+
+        document.querySelectorAll('.editable-field').forEach(field => {
+            field.addEventListener('change', () => {
+                trackUserInteraction('field_edited', {
+                    objective: field.dataset.objective,
+                    field: field.dataset.field,
+                    value: field.value
+                });
+            });
+        });
+    </script>
+</body>
+</html>

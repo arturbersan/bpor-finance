@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo ao Planejamento Financeiro</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    
+    <!-- CSS imports obrigatórios -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    
+    <!-- CSS específico da página -->
+    <style>
+        :root {
+            /* Cores */
+            --primary-navy: #003366;
+            --primary-gold: #DAA520;
+            --primary-green: #50C878;
+            --bg-main: #F8F9FA;
+            --bg-secondary: #E9ECEF;
+            --text-primary: #343A40;
+            --text-secondary: #6C757D;
+            --border-light: #DEE2E6;
+            --danger: #DC3545;
+            --warning: #FFC107;
+            --success: #50C878;
+            
+            /* Espaçamentos */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --spacing-3xl: 64px;
+            --spacing-4xl: 96px;
+            --responsive-padding: clamp(var(--spacing-md), 4vw, var(--spacing-2xl));
+            
+            /* Tipografia */
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.5rem;
+            --font-weight-semibold: 600;
+            --line-height-normal: 1.5;
+            
+            /* Sombras */
+            --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            
+            /* Bordas */
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-xl: 16px;
+            --border-radius-2xl: 24px;
+            --border-radius-full: 50%;
+            --border-width-thick: 4px;
+            
+            /* Transições */
+            --transition-normal: 0.3s ease;
+            --transition-bounce: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: var(--line-height-normal);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--responsive-padding);
+        }
+
+        .container-sm {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--responsive-padding);
+        }
+
+        .welcome-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s var(--transition-bounce) forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-navy);
+            border-radius: var(--border-radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-3xl);
+            margin: 0 auto var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .welcome-title {
+            font-size: var(--font-size-4xl);
+            color: var(--primary-navy);
+            font-weight: var(--font-weight-semibold);
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .welcome-subtitle {
+            color: var(--text-secondary);
+            text-align: center;
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-2xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: var(--spacing-xl);
+            transition: transform var(--transition-normal);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-body {
+            padding: var(--spacing-xl);
+        }
+
+        .objectives-card {
+            border-left: var(--border-width-thick) solid var(--primary-green);
+        }
+
+        .objectives-title {
+            font-size: var(--font-size-2xl);
+            color: var(--primary-navy);
+            margin-bottom: var(--spacing-lg);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .objective-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            background-color: var(--bg-secondary);
+            transition: background-color var(--transition-normal);
+        }
+
+        .objective-item:hover {
+            background-color: var(--border-light);
+        }
+
+        .objective-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .objective-icon {
+            font-size: var(--font-size-2xl);
+            margin-right: var(--spacing-md);
+        }
+
+        .objective-content {
+            flex: 1;
+        }
+
+        .objective-name {
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .objective-description {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .objective-value {
+            color: var(--primary-green);
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--font-size-lg);
+        }
+
+        .steps-preview {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .steps-title {
+            font-size: var(--font-size-xl);
+            color: var(--primary-navy);
+            margin-bottom: var(--spacing-lg);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--border-radius-full);
+            background-color: white;
+            border: 3px solid var(--primary-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: var(--font-weight-semibold);
+            color: var(--primary-navy);
+            margin-bottom: var(--spacing-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .step-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .step-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 80px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: var(--border-light);
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-green);
+            width: 0%;
+            transition: width var(--transition-normal);
+            border-radius: var(--border-radius-sm);
+        }
+
+        .progress-text {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary, .btn-outline {
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            font-weight: var(--font-weight-semibold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            border: none;
+            font-size: var(--font-size-base);
+            min-width: 180px;
+        }
+
+        .btn-lg {
+            padding: var(--spacing-lg) var(--spacing-2xl);
+            font-size: var(--font-size-lg);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-navy);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: #004080;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-navy);
+            border: 2px solid var(--primary-navy);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-navy);
+            color: white;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-lg {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .loading {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: var(--border-radius-full);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Media queries para responsividade */
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: var(--font-size-3xl);
+            }
+            
+            .welcome-subtitle {
+                font-size: var(--font-size-base);
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                gap: var(--spacing-lg);
+            }
+            
+            .step-item {
+                flex-direction: row;
+                width: 100%;
+                text-align: left;
+            }
+            
+            .step-circle {
+                margin-bottom: 0;
+                margin-right: var(--spacing-md);
+                width: 50px;
+                height: 50px;
+            }
+            
+            .step-label {
+                max-width: none;
+                text-align: left;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-outline {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                width: 60px;
+                height: 60px;
+                font-size: var(--font-size-2xl);
+            }
+            
+            .welcome-title {
+                font-size: var(--font-size-2xl);
+            }
+            
+            .objectives-title {
+                font-size: var(--font-size-xl);
+            }
+            
+            .objective-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .objective-icon {
+                margin-right: 0;
+                margin-bottom: var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="welcome-page">
+        <div class="container-sm">
+            <header class="text-center mb-lg">
+                <div class="logo">💰</div>
+                <h1 class="welcome-title">Bem-vindo, João!</h1>
+                <p class="welcome-subtitle">
+                    Vamos começar sua jornada de planejamento financeiro. 
+                    Em apenas 5 passos simples, você terá um plano personalizado 
+                    para alcançar todos os seus objetivos.
+                </p>
+            </header>
+
+            <section class="card objectives-card">
+                <div class="card-body">
+                    <h2 class="objectives-title">Seus Objetivos</h2>
+                    <div class="objective-item">
+                        <div class="objective-icon">🏠</div>
+                        <div class="objective-content">
+                            <div class="objective-name">Casa Própria</div>
+                            <div class="objective-description">Conquiste o sonho da casa própria</div>
+                            <div class="objective-value">R$ 300.000</div>
+                        </div>
+                    </div>
+                    <div class="objective-item">
+                        <div class="objective-icon">📚</div>
+                        <div class="objective-content">
+                            <div class="objective-name">Curso de Inglês</div>
+                            <div class="objective-description">Invista no seu desenvolvimento pessoal</div>
+                            <div class="objective-value">R$ 5.000</div>
+                        </div>
+                    </div>
+                    <div class="objective-item">
+                        <div class="objective-icon">💼</div>
+                        <div class="objective-content">
+                            <div class="objective-name">Empresa de Consultoria</div>
+                            <div class="objective-description">Gere renda extra com seu conhecimento</div>
+                            <div class="objective-value">+R$ 3.000/mês</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="steps-preview">
+                <h2 class="steps-title">Próximas Etapas</h2>
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Patrimônio</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">6 Potes</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Gastos</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Objetivos</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-circle">5</div>
+                        <div class="step-label">Proteção</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text">Progresso: <span id="progressText">0%</span> concluído</p>
+            </section>
+
+            <div class="buttons-container">
+                <button 
+                    type="button" 
+                    class="btn-primary btn-lg" 
+                    id="startBtn" 
+                    onclick="startOnboarding()"
+                >
+                    Começar Planejamento
+                </button>
+                <button 
+                    type="button" 
+                    class="btn-outline" 
+                    onclick="skipOnboarding()"
+                >
+                    Fazer depois
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Dados do cliente para validação
+        const clientData = {
+            name: "João Silva Santos",
+            objectives: [
+                { name: "Casa Própria", value: 300000, type: "casa" },
+                { name: "Curso de Inglês", value: 5000, type: "curso" },
+                { name: "Empresa de Consultoria", value: 3000, type: "empresa" }
+            ]
+        };
+
+        let isProcessing = false;
+
+        // Função principal para iniciar o onboarding
+        async function startOnboarding() {
+            // Validação 1: Verificar se dados do cliente existem
+            if (!validateClientData()) {
+                showError("Dados do cliente não encontrados. Por favor, recarregue a página.");
+                return;
+            }
+
+            // Validação 3: Bloquear duplo-clique
+            if (isProcessing) {
+                return;
+            }
+            isProcessing = true;
+
+            const startBtn = document.getElementById('startBtn');
+            const originalText = startBtn.innerHTML;
+
+            try {
+                // Validação 4: Mostrar loading
+                showLoading(startBtn, 'Iniciando...');
+
+                // Validação 6: Salvar dados no localStorage
+                if (!saveClientData()) {
+                    throw new Error("Erro ao salvar dados do cliente");
+                }
+
+                // Animar barra de progresso para 20%
+                await animateProgress(20);
+
+                // Validação 2: Verificar se próxima página existe
+                if (await validateNextPage()) {
+                    // Redirecionar após um delay para mostrar o progresso
+                    setTimeout(() => {
+                        window.location.href = './step1-patrimonio.html';
+                    }, 1000);
+                } else {
+                    throw new Error("Página step1-patrimonio.html não encontrada");
+                }
+
+            } catch (error) {
+                console.error('Erro ao iniciar onboarding:', error);
+                showError(`Erro ao iniciar: ${error.message}`);
+                startBtn.innerHTML = originalText;
+                startBtn.disabled = false;
+                isProcessing = false;
+            }
+        }
+
+        // Função para pular o onboarding
+        function skipOnboarding() {
+            // Validação 5: Confirmação dupla
+            const firstConfirm = confirm(
+                "Tem certeza de que deseja pular o planejamento financeiro?\n\n" +
+                "Você perderá a oportunidade de criar um plano personalizado para seus objetivos."
+            );
+
+            if (firstConfirm) {
+                const secondConfirm = confirm(
+                    "Confirmação final: Deseja realmente pular esta etapa?\n\n" +
+                    "Você pode retomar o planejamento a qualquer momento no menu principal."
+                );
+
+                if (secondConfirm) {
+                    // Salvar que o usuário pulou o onboarding
+                    try {
+                        localStorage.setItem('onboarding_skipped', JSON.stringify({
+                            date: new Date().toISOString(),
+                            user: clientData.name
+                        }));
+                        window.location.href = '../index.html';
+                    } catch (error) {
+                        showError("Erro ao salvar preferências. Redirecionando...");
+                        setTimeout(() => {
+                            window.location.href = '../index.html';
+                        }, 1500);
+                    }
+                }
+            }
+        }
+
+        // Validação 1: Verificar dados do cliente
+        function validateClientData() {
+            return clientData && 
+                   clientData.name && 
+                   clientData.objectives && 
+                   clientData.objectives.length > 0;
+        }
+
+        // Validação 2: Verificar se próxima página existe
+        async function validateNextPage() {
+            try {
+                const response = await fetch('./step1-patrimonio.html', { method: 'HEAD' });
+                return response.ok;
+            } catch (error) {
+                console.warn('Não foi possível verificar a próxima página:', error);
+                // Em caso de erro na verificação, assumir que existe
+                return true;
+            }
+        }
+
+        // Validação 6: Salvar dados no localStorage
+        function saveClientData() {
+            try {
+                const dataToSave = {
+                    ...clientData,
+                    onboardingStarted: new Date().toISOString(),
+                    currentStep: 'welcome'
+                };
+                
+                localStorage.setItem('financial_planning_data', JSON.stringify(dataToSave));
+                localStorage.setItem('onboarding_progress', JSON.stringify({
+                    currentStep: 1,
+                    totalSteps: 5,
+                    completedSteps: []
+                }));
+                
+                return true;
+            } catch (error) {
+                console.error('Erro ao salvar no localStorage:', error);
+                return false;
+            }
+        }
+
+        // Função para mostrar loading no botão
+        function showLoading(button, text) {
+            button.disabled = true;
+            button.innerHTML = `
+                <span class="loading">
+                    <span class="spinner"></span>
+                    ${text}
+                </span>
+            `;
+        }
+
+        // Função para animar a barra de progresso
+        function animateProgress(targetPercent) {
+            return new Promise((resolve) => {
+                const progressFill = document.getElementById('progressFill');
+                const progressText = document.getElementById('progressText');
+                let currentPercent = 0;
+                
+                const interval = setInterval(() => {
+                    if (currentPercent >= targetPercent) {
+                        clearInterval(interval);
+                        resolve();
+                        return;
+                    }
+                    
+                    currentPercent += 2;
+                    progressFill.style.width = `${currentPercent}%`;
+                    progressText.textContent = `${currentPercent}%`;
+                }, 50);
+            });
+        }
+
+        // Função para mostrar erros
+        function showError(message) {
+            alert(`⚠️ ${message}`);
+        }
+
+        // Inicialização da página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar se há dados salvos anteriormente
+            try {
+                const savedData = localStorage.getItem('financial_planning_data');
+                if (savedData) {
+                    const parsed = JSON.parse(savedData);
+                    console.log('Dados encontrados para:', parsed.name);
+                }
+            } catch (error) {
+                console.warn('Erro ao carregar dados salvos:', error);
+            }
+
+            // Log de inicialização
+            console.log('Página de onboarding carregada com sucesso');
+            console.log('Dados do cliente validados:', validateClientData());
+        });
+
+        // Prevenir fechamento acidental durante o processo
+        window.addEventListener('beforeunload', function(e) {
+            if (isProcessing) {
+                e.preventDefault();
+                e.returnValue = 'Seu planejamento está sendo iniciado. Tem certeza que deseja sair?';
+                return e.returnValue;
+            }
+        });
+    </script>
+</body>
+</html>

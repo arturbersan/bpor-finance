@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Em Desenvolvimento</title>
+</head>
+<body>
+    <h1>Página em desenvolvimento...</h1>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1/5 - Seu Patrimônio Atual</title>
+    
+    <!-- CSS Imports Obrigatórios -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    
+    <style>
+        /* Layout Específico da Página */
+        .main-container {
+            min-height: 100vh;
+            background: var(--bg-main);
+            padding-top: 80px;
+            padding-bottom: 100px;
+        }
+
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--primary-navy);
+            padding: var(--spacing-md) var(--responsive-padding);
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step-title {
+            color: var(--primary-navy);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .progress-container {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .breadcrumb {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-gold);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--responsive-padding);
+        }
+
+        .patrimonio-summary {
+            background: var(--bg-secondary);
+            border: 2px solid var(--primary-gold);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .patrimonio-summary h2 {
+            color: var(--primary-navy);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .summary-item {
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-lg);
+            background: var(--bg-main);
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .summary-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .summary-positive { color: var(--primary-green); }
+        .summary-negative { color: #dc3545; }
+
+        .patrimonio-liquido {
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            background: var(--bg-main);
+            border: 2px solid var(--primary-navy);
+        }
+
+        .tabs-container {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .tabs-nav {
+            display: flex;
+            border-bottom: 2px solid var(--primary-navy);
+            margin-bottom: var(--spacing-xl);
+            overflow-x: auto;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: var(--spacing-md) var(--spacing-lg);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            color: var(--text-secondary);
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button.active {
+            color: var(--primary-navy);
+            border-bottom-color: var(--primary-gold);
+            background: var(--bg-secondary);
+        }
+
+        .tab-button:hover:not(.active) {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-layout {
+            display: grid;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .form-section {
+            background: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--primary-navy);
+        }
+
+        .form-section h3 {
+            color: var(--primary-navy);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .form-grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .table-section {
+            background: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--primary-navy);
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: var(--spacing-sm);
+            text-align: left;
+            border-bottom: 1px solid var(--primary-navy);
+        }
+
+        .data-table th {
+            background: var(--primary-navy);
+            color: white;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: var(--bg-main);
+        }
+
+        .table-total {
+            background: var(--primary-gold) !important;
+            color: var(--primary-navy) !important;
+            font-weight: 700;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .btn-icon {
+            padding: var(--spacing-xs);
+            min-width: auto;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fixed-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--primary-navy);
+            padding: var(--spacing-md) var(--responsive-padding);
+            box-shadow: var(--shadow-md);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .validation-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: var(--spacing-xs);
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Responsividade */
+        @media (min-width: 768px) {
+            .section-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .form-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .tabs-nav {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                border-bottom: 1px solid var(--primary-navy);
+                border-right: none;
+            }
+
+            .tab-button.active {
+                border-bottom: 1px solid var(--primary-gold);
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Fixo -->
+    <header class="fixed-header">
+        <div class="header-content">
+            <h1 class="step-title">1/5 - Seu Patrimônio Atual</h1>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 20%"></div>
+                </div>
+            </div>
+            <nav class="breadcrumb">
+                <a href="welcome.html">Welcome</a> > Patrimônio
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="content-wrapper">
+            <!-- Resumo do Patrimônio -->
+            <div class="patrimonio-summary">
+                <h2>Seu Patrimônio Atual</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-label">Total Investimentos</div>
+                        <div class="summary-value summary-positive" id="totalInvestimentos">R$ 0,00</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Total Dívidas</div>
+                        <div class="summary-value summary-negative" id="totalDividas">R$ 0,00</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Total Bens</div>
+                        <div class="summary-value summary-positive" id="totalBens">R$ 0,00</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Receita Anual</div>
+                        <div class="summary-value summary-positive" id="receitaAnual">R$ 0,00</div>
+                    </div>
+                </div>
+                <div class="patrimonio-liquido" id="patrimonioLiquido">
+                    Patrimônio Líquido: R$ 0,00
+                </div>
+            </div>
+
+            <!-- Tabs Container -->
+            <div class="tabs-container">
+                <nav class="tabs-nav">
+                    <button class="tab-button active" data-tab="investimentos">💰 Investimentos</button>
+                    <button class="tab-button" data-tab="dividas">💳 Dívidas</button>
+                    <button class="tab-button" data-tab="bens">🏠 Bens & Imóveis</button>
+                    <button class="tab-button" data-tab="receitas">💵 Receitas</button>
+                </nav>
+
+                <!-- Tab Content: Investimentos -->
+                <div class="tab-content active" id="investimentos">
+                    <div class="section-layout">
+                        <div class="form-section">
+                            <h3>➕ Adicionar Investimento</h3>
+                            <form id="investimentoForm" class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="nomeInvestimento">Nome do Investimento*</label>
+                                    <input type="text" id="nomeInvestimento" class="form-input" required>
+                                    <div class="validation-message" id="nomeInvestimento-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tipoInvestimento">Tipo*</label>
+                                    <select id="tipoInvestimento" class="form-select" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="Poupança">Poupança</option>
+                                        <option value="CDB">CDB</option>
+                                        <option value="Tesouro Direto">Tesouro Direto</option>
+                                        <option value="LCI/LCA">LCI/LCA</option>
+                                        <option value="Ações">Ações</option>
+                                        <option value="Fundos">Fundos</option>
+                                        <option value="Outros">Outros</option>
+                                    </select>
+                                    <div class="validation-message" id="tipoInvestimento-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="valorInvestimento">Valor Atual (R$)*</label>
+                                    <input type="number" id="valorInvestimento" class="form-input" step="0.01" min="0" required>
+                                    <div class="validation-message" id="valorInvestimento-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="taxaInvestimento">Taxa de Retorno Anual (%)*</label>
+                                    <input type="number" id="taxaInvestimento" class="form-input" step="0.01" min="0" max="100" required>
+                                    <div class="validation-message" id="taxaInvestimento-error"></div>
+                                </div>
+                            </form>
+                            <div class="form-actions">
+                                <button type="button" class="btn-primary" onclick="adicionarInvestimento()">
+                                    <span id="btnAddInvestimento">Adicionar Investimento</span>
+                                </button>
+                                <button type="button" class="btn-secondary" onclick="cancelarEdicaoInvestimento()" id="btnCancelInvestimento" style="display: none;">Cancelar</button>
+                            </div>
+                        </div>
+
+                        <div class="table-section">
+                            <h3>📊 Seus Investimentos</h3>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th>
+                                            <th>Tipo</th>
+                                            <th>Valor</th>
+                                            <th>Taxa (%)</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="investimentosTable">
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="table-total">
+                                            <td colspan="2"><strong>TOTAL</strong></td>
+                                            <td><strong id="totalInvestimentosTable">R$ 0,00</strong></td>
+                                            <td colspan="2"></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Dívidas -->
+                <div class="tab-content" id="dividas">
+                    <div class="section-layout">
+                        <div class="form-section">
+                            <h3>➕ Adicionar Dívida</h3>
+                            <form id="dividaForm" class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="nomeDivida">Nome da Dívida*</label>
+                                    <input type="text" id="nomeDivida" class="form-input" required>
+                                    <div class="validation-message" id="nomeDivida-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="valorDivida">Valor Total (R$)*</label>
+                                    <input type="number" id="valorDivida" class="form-input" step="0.01" min="0" required>
+                                    <div class="validation-message" id="valorDivida-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="parcelasDivida">Parcelas Restantes*</label>
+                                    <input type="number" id="parcelasDivida" class="form-input" min="1" required>
+                                    <div class="validation-message" id="parcelasDivida-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="taxaDivida">Taxa de Juros Mensal (%)*</label>
+                                    <input type="number" id="taxaDivida" class="form-input" step="0.01" min="0" max="100" required>
+                                    <div class="validation-message" id="taxaDivida-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="sistemaDivida">Sistema de Amortização*</label>
+                                    <select id="sistemaDivida" class="form-select" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="SAC">SAC</option>
+                                        <option value="Price">Price</option>
+                                    </select>
+                                    <div class="validation-message" id="sistemaDivida-error"></div>
+                                </div>
+                            </form>
+                            <div class="form-actions">
+                                <button type="button" class="btn-primary" onclick="adicionarDivida()">
+                                    <span id="btnAddDivida">Adicionar Dívida</span>
+                                </button>
+                                <button type="button" class="btn-secondary" onclick="cancelarEdicaoDivida()" id="btnCancelDivida" style="display: none;">Cancelar</button>
+                            </div>
+                        </div>
+
+                        <div class="table-section">
+                            <h3>📊 Suas Dívidas</h3>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th>
+                                            <th>Valor Total</th>
+                                            <th>Parcelas</th>
+                                            <th>Taxa (%)</th>
+                                            <th>Sistema</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dividasTable">
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="table-total">
+                                            <td><strong>TOTAL</strong></td>
+                                            <td><strong id="totalDividasTable">R$ 0,00</strong></td>
+                                            <td colspan="4"></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Bens -->
+                <div class="tab-content" id="bens">
+                    <div class="section-layout">
+                        <div class="form-section">
+                            <h3>➕ Adicionar Bem</h3>
+                            <form id="bemForm" class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="nomeBem">Nome do Bem*</label>
+                                    <input type="text" id="nomeBem" class="form-input" required>
+                                    <div class="validation-message" id="nomeBem-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="categoriaBem">Categoria*</label>
+                                    <select id="categoriaBem" class="form-select" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="Imóvel residencial">Imóvel residencial</option>
+                                        <option value="Imóvel comercial">Imóvel comercial</option>
+                                        <option value="Veículo">Veículo</option>
+                                        <option value="Equipamentos">Equipamentos</option>
+                                        <option value="Outros">Outros</option>
+                                    </select>
+                                    <div class="validation-message" id="categoriaBem-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="valorBem">Valor Estimado (R$)*</label>
+                                    <input type="number" id="valorBem" class="form-input" step="0.01" min="0" required>
+                                    <div class="validation-message" id="valorBem-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <input type="checkbox" id="vendavelBem"> É vendável?
+                                    </label>
+                                </div>
+                            </form>
+                            <div class="form-actions">
+                                <button type="button" class="btn-primary" onclick="adicionarBem()">
+                                    <span id="btnAddBem">Adicionar Bem</span>
+                                </button>
+                                <button type="button" class="btn-secondary" onclick="cancelarEdicaoBem()" id="btnCancelBem" style="display: none;">Cancelar</button>
+                            </div>
+                        </div>
+
+                        <div class="table-section">
+                            <h3>📊 Seus Bens & Imóveis</h3>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th>
+                                            <th>Categoria</th>
+                                            <th>Valor</th>
+                                            <th>Vendável</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bensTable">
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="table-total">
+                                            <td colspan="2"><strong>TOTAL</strong></td>
+                                            <td><strong id="totalBensTable">R$ 0,00</strong></td>
+                                            <td colspan="2"></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Receitas -->
+                <div class="tab-content" id="receitas">
+                    <div class="section-layout">
+                        <div class="form-section">
+                            <h3>➕ Adicionar Receita</h3>
+                            <form id="receitaForm" class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="fonteReceita">Fonte da Renda*</label>
+                                    <input type="text" id="fonteReceita" class="form-input" required>
+                                    <div class="validation-message" id="fonteReceita-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="valorReceita">Valor Mensal (R$)*</label>
+                                    <input type="number" id="valorReceita" class="form-input" step="0.01" min="0" required>
+                                    <div class="validation-message" id="valorReceita-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <input type="checkbox" id="decimoTerceiro"> Tem 13º salário?
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <input type="checkbox" id="decimoQuarto"> Tem 14º salário?
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <input type="checkbox" id="feriasRemuneradas"> Tem férias remuneradas?
+                                    </label>
+                                </div>
+                            </form>
+                            <div class="form-actions">
+                                <button type="button" class="btn-primary" onclick="adicionarReceita()">
+                                    <span id="btnAddReceita">Adicionar Receita</span>
+                                </button>
+                                <button type="button" class="btn-secondary" onclick="cancelarEdicaoReceita()" id="btnCancelReceita" style="display: none;">Cancelar</button>
+                            </div>
+                        </div>
+
+                        <div class="table-section">
+                            <h3>📊 Suas Receitas</h3>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fonte</th>
+                                            <th>Valor Mensal</th>
+                                            <th>13º</th>
+                                            <th>14º</th>
+                                            <th>Férias</th>
+                                            <th>Total Anual</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="receitasTable">
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="table-total">
+                                            <td><strong>TOTAL</strong></td>
+                                            <td><strong id="totalReceitaMensalTable">R$ 0,00</strong></td>
+                                            <td colspan="4"></td>
+                                            <td><strong id="totalReceitaAnualTable">R$ 0,00</strong></td>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Fixo -->
+    <footer class="fixed-footer">
+        <div class="footer-content">
+            <button type="button" class="btn-outline" onclick="voltarPagina()">
+                ← Voltar
+            </button>
+            <button type="button" class="btn-primary" onclick="proximaPagina()" id="btnProximo">
+                Próximo →
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // Estado global da aplicação
+        let appState = {
+            investimentos: [],
+            dividas: [],
+            bens: [],
+            receitas: [],
+            editandoIndex: -1,
+            editandoTipo: ''
+        };
+
+        // Dados mockados do João
+        const dadosJoao = {
+            investimentos: [
+                { nome: 'Poupança Banco do Brasil', tipo: 'Poupança', valor: 15000, taxa: 6.17 },
+                { nome: 'CDB Itaú', tipo: 'CDB', valor: 25000, taxa: 9.5 },
+                { nome: 'Tesouro Selic 2027', tipo: 'Tesouro Direto', valor: 30000, taxa: 11.25 }
+            ],
+            dividas: [
+                { nome: 'Cartão de Crédito', valor: 3500, parcelas: 12, taxa: 13.5, sistema: 'Price' },
+                { nome: 'Financiamento Casa', valor: 250000, parcelas: 180, taxa: 8.5, sistema: 'SAC' }
+            ],
+            bens: [
+                { nome: 'Apartamento Centro', categoria: 'Imóvel residencial', valor: 180000, vendavel: true },
+                { nome: 'Honda Civic 2020', categoria: 'Veículo', valor: 85000, vendavel: true },
+                { nome: 'Equipamentos de Trabalho', categoria: 'Equipamentos', valor: 8000, vendavel: false }
+            ],
+            receitas: [
+                { fonte: 'Salário Principal', valor: 7500, decimoTerceiro: true, decimoQuarto: false, ferias: true },
+                { fonte: 'Freelance Design', valor: 1000, decimoTerceiro: false, decimoQuarto: false, ferias: false }
+            ]
+        };
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarDados();
+            configurarTabs();
+            configurarEventos();
+        });
+
+        // Carregamento de dados
+        function carregarDados() {
+            const dadosSalvos = localStorage.getItem('patrimonio-step1');
+            if (dadosSalvos) {
+                appState = { ...appState, ...JSON.parse(dadosSalvos) };
+            } else {
+                // Carregar dados mockados do João
+                appState = { ...appState, ...dadosJoao };
+                salvarDados();
+            }
+            
+            atualizarTodasTabelas();
+            calcularResumo();
+        }
+
+        function salvarDados() {
+            localStorage.setItem('patrimonio-step1', JSON.stringify(appState));
+        }
+
+        // Configuração das abas
+        function configurarTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.dataset.tab;
+                    
+                    // Remover classe active de todos os botões e conteúdos
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Adicionar classe active ao botão e conteúdo clicado
+                    button.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                    
+                    // Cancelar qualquer edição em andamento
+                    cancelarTodasEdicoes();
+                });
+            });
+        }
+
+        // Configuração de eventos
+        function configurarEventos() {
+            // Eventos de formatação automática
+            document.getElementById('valorInvestimento').addEventListener('blur', formatarMoeda);
+            document.getElementById('taxaInvestimento').addEventListener('blur', formatarPercentual);
+            document.getElementById('valorDivida').addEventListener('blur', formatarMoeda);
+            document.getElementById('taxaDivida').addEventListener('blur', formatarPercentual);
+            document.getElementById('valorBem').addEventListener('blur', formatarMoeda);
+            document.getElementById('valorReceita').addEventListener('blur', formatarMoeda);
+        }
+
+        // Formatação de valores
+        function formatarMoeda(event) {
+            const valor = parseFloat(event.target.value);
+            if (!isNaN(valor)) {
+                event.target.value = valor.toFixed(2);
+            }
+        }
+
+        function formatarPercentual(event) {
+            const valor = parseFloat(event.target.value);
+            if (!isNaN(valor) && valor >= 0 && valor <= 100) {
+                event.target.value = valor.toFixed(2);
+            }
+        }
+
+        function formatarDinheiro(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+
+        function formatarPorcentagem(valor) {
+            return `${parseFloat(valor).toFixed(2)}%`;
+        }
+
+        // ===== INVESTIMENTOS =====
+        function adicionarInvestimento() {
+            if (!validarFormularioInvestimento()) return;
+
+            const investimento = {
+                nome: document.getElementById('nomeInvestimento').value.trim(),
+                tipo: document.getElementById('tipoInvestimento').value,
+                valor: parseFloat(document.getElementById('valorInvestimento').value),
+                taxa: parseFloat(document.getElementById('taxaInvestimento').value)
+            };
+
+            if (appState.editandoIndex >= 0 && appState.editandoTipo === 'investimento') {
+                appState.investimentos[appState.editandoIndex] = investimento;
+                cancelarEdicaoInvestimento();
+            } else {
+                appState.investimentos.push(investimento);
+            }
+
+            limparFormularioInvestimento();
+            atualizarTabelaInvestimentos();
+            calcularResumo();
+            salvarDados();
+        }
+
+        function validarFormularioInvestimento() {
+            let valido = true;
+            const campos = ['nomeInvestimento', 'tipoInvestimento', 'valorInvestimento', 'taxaInvestimento'];
+            
+            campos.forEach(campo => {
+                const elemento = document.getElementById(campo);
+                const errorDiv = document.getElementById(`${campo}-error`);
+                
+                if (!elemento.value.trim()) {
+                    errorDiv.textContent = 'Campo obrigatório';
+                    valido = false;
+                } else if (campo === 'valorInvestimento' && parseFloat(elemento.value) <= 0) {
+                    errorDiv.textContent = 'Valor deve ser positivo';
+                    valido = false;
+                } else if (campo === 'taxaInvestimento' && (parseFloat(elemento.value) < 0 || parseFloat(elemento.value) > 100)) {
+                    errorDiv.textContent = 'Taxa deve estar entre 0% e 100%';
+                    valido = false;
+                } else if (campo === 'nomeInvestimento' && verificarDuplicataInvestimento(elemento.value.trim())) {
+                    errorDiv.textContent = 'Já existe um investimento com este nome';
+                    valido = false;
+                } else {
+                    errorDiv.textContent = '';
+                }
+            });
+
+            return valido;
+        }
+
+        function verificarDuplicataInvestimento(nome) {
+            return appState.investimentos.some((inv, index) => 
+                inv.nome.toLowerCase() === nome.toLowerCase() && 
+                (appState.editandoIndex < 0 || index !== appState.editandoIndex)
+            );
+        }
+
+        function limparFormularioInvestimento() {
+            document.getElementById('investimentoForm').reset();
+            const errors = document.querySelectorAll('#investimentos .validation-message');
+            errors.forEach(error => error.textContent = '');
+        }
+
+        function editarInvestimento(index) {
+            const investimento = appState.investimentos[index];
+            document.getElementById('nomeInvestimento').value = investimento.nome;
+            document.getElementById('tipoInvestimento').value = investimento.tipo;
+            document.getElementById('valorInvestimento').value = investimento.valor;
+            document.getElementById('taxaInvestimento').value = investimento.taxa;
+            
+            appState.editandoIndex = index;
+            appState.editandoTipo = 'investimento';
+            
+            document.getElementById('btnAddInvestimento').textContent = 'Atualizar Investimento';
+            document.getElementById('btnCancelInvestimento').style.display = 'inline-block';
+        }
+
+        function cancelarEdicaoInvestimento() {
+            appState.editandoIndex = -1;
+            appState.editandoTipo = '';
+            limparFormularioInvestimento();
+            document.getElementById('btnAddInvestimento').textContent = 'Adicionar Investimento';
+            document.getElementById('btnCancelInvestimento').style.display = 'none';
+        }
+
+        function excluirInvestimento(index) {
+            if (confirm('Tem certeza que deseja excluir este investimento?')) {
+                appState.investimentos.splice(index, 1);
+                atualizarTabelaInvestimentos();
+                calcularResumo();
+                salvarDados();
+            }
+        }
+
+        function atualizarTabelaInvestimentos() {
+            const tbody = document.getElementById('investimentosTable');
+            tbody.innerHTML = '';
+            
+            let total = 0;
+            appState.investimentos.forEach((investimento, index) => {
+                total += investimento.valor;
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${investimento.nome}</td>
+                    <td>${investimento.tipo}</td>
+                    <td>${formatarDinheiro(investimento.valor)}</td>
+                    <td>${formatarPorcentagem(investimento.taxa)}</td>
+                    <td class="action-buttons">
+                        <button class="btn-outline btn-icon" onclick="editarInvestimento(${index})" title="Editar">✏️</button>
+                        <button class="btn-outline btn-icon" onclick="excluirInvestimento(${index})" title="Excluir">🗑️</button>
+                    </td>
+                `;
+            });
+            
+            document.getElementById('totalInvestimentosTable').textContent = formatarDinheiro(total);
+        }
+
+        // ===== DÍVIDAS =====
+        function adicionarDivida() {
+            if (!validarFormularioDivida()) return;
+
+            const divida = {
+                nome: document.getElementById('nomeDivida').value.trim(),
+                valor: parseFloat(document.getElementById('valorDivida').value),
+                parcelas: parseInt(document.getElementById('parcelasDivida').value),
+                taxa: parseFloat(document.getElementById('taxaDivida').value),
+                sistema: document.getElementById('sistemaDivida').value
+            };
+
+            if (appState.editandoIndex >= 0 && appState.editandoTipo === 'divida') {
+                appState.dividas[appState.editandoIndex] = divida;
+                cancelarEdicaoDivida();
+            } else {
+                appState.dividas.push(divida);
+            }
+
+            limparFormularioDivida();
+            atualizarTabelaDividas();
+            calcularResumo();
+            salvarDados();
+        }
+
+        function validarFormularioDivida() {
+            let valido = true;
+            const campos = ['nomeDivida', 'valorDivida', 'parcelasDivida', 'taxaDivida', 'sistemaDivida'];
+            
+            campos.forEach(campo => {
+                const elemento = document.getElementById(campo);
+                const errorDiv = document.getElementById(`${campo}-error`);
+                
+                if (!elemento.value.trim()) {
+                    errorDiv.textContent = 'Campo obrigatório';
+                    valido = false;
+                } else if ((campo === 'valorDivida' && parseFloat(elemento.value) <= 0) ||
+                          (campo === 'parcelasDivida' && parseInt(elemento.value) <= 0)) {
+                    errorDiv.textContent = 'Valor deve ser positivo';
+                    valido = false;
+                } else if (campo === 'taxaDivida' && (parseFloat(elemento.value) < 0 || parseFloat(elemento.value) > 100)) {
+                    errorDiv.textContent = 'Taxa deve estar entre 0% e 100%';
+                    valido = false;
+                } else if (campo === 'nomeDivida' && verificarDuplicataDivida(elemento.value.trim())) {
+                    errorDiv.textContent = 'Já existe uma dívida com este nome';
+                    valido = false;
+                } else {
+                    errorDiv.textContent = '';
+                }
+            });
+
+            return valido;
+        }
+
+        function verificarDuplicataDivida(nome) {
+            return appState.dividas.some((div, index) => 
+                div.nome.toLowerCase() === nome.toLowerCase() && 
+                (appState.editandoIndex < 0 || index !== appState.editandoIndex)
+            );
+        }
+
+        function limparFormularioDivida() {
+            document.getElementById('dividaForm').reset();
+            const errors = document.querySelectorAll('#dividas .validation-message');
+            errors.forEach(error => error.textContent = '');
+        }
+
+        function editarDivida(index) {
+            const divida = appState.dividas[index];
+            document.getElementById('nomeDivida').value = divida.nome;
+            document.getElementById('valorDivida').value = divida.valor;
+            document.getElementById('parcelasDivida').value = divida.parcelas;
+            document.getElementById('taxaDivida').value = divida.taxa;
+            document.getElementById('sistemaDivida').value = divida.sistema;
+            
+            appState.editandoIndex = index;
+            appState.editandoTipo = 'divida';
+            
+            document.getElementById('btnAddDivida').textContent = 'Atualizar Dívida';
+            document.getElementById('btnCancelDivida').style.display = 'inline-block';
+        }
+
+        function cancelarEdicaoDivida() {
+            appState.editandoIndex = -1;
+            appState.editandoTipo = '';
+            limparFormularioDivida();
+            document.getElementById('btnAddDivida').textContent = 'Adicionar Dívida';
+            document.getElementById('btnCancelDivida').style.display = 'none';
+        }
+
+        function excluirDivida(index) {
+            if (confirm('Tem certeza que deseja excluir esta dívida?')) {
+                appState.dividas.splice(index, 1);
+                atualizarTabelaDividas();
+                calcularResumo();
+                salvarDados();
+            }
+        }
+
+        function atualizarTabelaDividas() {
+            const tbody = document.getElementById('dividasTable');
+            tbody.innerHTML = '';
+            
+            let total = 0;
+            appState.dividas.forEach((divida, index) => {
+                total += divida.valor;
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${divida.nome}</td>
+                    <td>${formatarDinheiro(divida.valor)}</td>
+                    <td>${divida.parcelas}</td>
+                    <td>${formatarPorcentagem(divida.taxa)}</td>
+                    <td>${divida.sistema}</td>
+                    <td class="action-buttons">
+                        <button class="btn-outline btn-icon" onclick="editarDivida(${index})" title="Editar">✏️</button>
+                        <button class="btn-outline btn-icon" onclick="excluirDivida(${index})" title="Excluir">🗑️</button>
+                    </td>
+                `;
+            });
+            
+            document.getElementById('totalDividasTable').textContent = formatarDinheiro(total);
+        }
+
+        // ===== BENS =====
+        function adicionarBem() {
+            if (!validarFormularioBem()) return;
+
+            const bem = {
+                nome: document.getElementById('nomeBem').value.trim(),
+                categoria: document.getElementById('categoriaBem').value,
+                valor: parseFloat(document.getElementById('valorBem').value),
+                vendavel: document.getElementById('vendavelBem').checked
+            };
+
+            if (appState.editandoIndex >= 0 && appState.editandoTipo === 'bem') {
+                appState.bens[appState.editandoIndex] = bem;
+                cancelarEdicaoBem();
+            } else {
+                appState.bens.push(bem);
+            }
+
+            limparFormularioBem();
+            atualizarTabelaBens();
+            calcularResumo();
+            salvarDados();
+        }
+
+        function validarFormularioBem() {
+            let valido = true;
+            const campos = ['nomeBem', 'categoriaBem', 'valorBem'];
+            
+            campos.forEach(campo => {
+                const elemento = document.getElementById(campo);
+                const errorDiv = document.getElementById(`${campo}-error`);
+                
+                if (!elemento.value.trim()) {
+                    errorDiv.textContent = 'Campo obrigatório';
+                    valido = false;
+                } else if (campo === 'valorBem' && parseFloat(elemento.value) <= 0) {
+                    errorDiv.textContent = 'Valor deve ser positivo';
+                    valido = false;
+                } else if (campo === 'nomeBem' && verificarDuplicataBem(elemento.value.trim())) {
+                    errorDiv.textContent = 'Já existe um bem com este nome';
+                    valido = false;
+                } else {
+                    errorDiv.textContent = '';
+                }
+            });
+
+            return valido;
+        }
+
+        function verificarDuplicataBem(nome) {
+            return appState.bens.some((bem, index) => 
+                bem.nome.toLowerCase() === nome.toLowerCase() && 
+                (appState.editandoIndex < 0 || index !== appState.editandoIndex)
+            );
+        }
+
+        function limparFormularioBem() {
+            document.getElementById('bemForm').reset();
+            const errors = document.querySelectorAll('#bens .validation-message');
+            errors.forEach(error => error.textContent = '');
+        }
+
+        function editarBem(index) {
+            const bem = appState.bens[index];
+            document.getElementById('nomeBem').value = bem.nome;
+            document.getElementById('categoriaBem').value = bem.categoria;
+            document.getElementById('valorBem').value = bem.valor;
+            document.getElementById('vendavelBem').checked = bem.vendavel;
+            
+            appState.editandoIndex = index;
+            appState.editandoTipo = 'bem';
+            
+            document.getElementById('btnAddBem').textContent = 'Atualizar Bem';
+            document.getElementById('btnCancelBem').style.display = 'inline-block';
+        }
+
+        function cancelarEdicaoBem() {
+            appState.editandoIndex = -1;
+            appState.editandoTipo = '';
+            limparFormularioBem();
+            document.getElementById('btnAddBem').textContent = 'Adicionar Bem';
+            document.getElementById('btnCancelBem').style.display = 'none';
+        }
+
+        function excluirBem(index) {
+            if (confirm('Tem certeza que deseja excluir este bem?')) {
+                appState.bens.splice(index, 1);
+                atualizarTabelaBens();
+                calcularResumo();
+                salvarDados();
+            }
+        }
+
+        function atualizarTabelaBens() {
+            const tbody = document.getElementById('bensTable');
+            tbody.innerHTML = '';
+            
+            let total = 0;
+            appState.bens.forEach((bem, index) => {
+                total += bem.valor;
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${bem.nome}</td>
+                    <td>${bem.categoria}</td>
+                    <td>${formatarDinheiro(bem.valor)}</td>
+                    <td>${bem.vendavel ? '✅ Sim' : '❌ Não'}</td>
+                    <td class="action-buttons">
+                        <button class="btn-outline btn-icon" onclick="editarBem(${index})" title="Editar">✏️</button>
+                        <button class="btn-outline btn-icon" onclick="excluirBem(${index})" title="Excluir">🗑️</button>
+                    </td>
+                `;
+            });
+            
+            document.getElementById('totalBensTable').textContent = formatarDinheiro(total);
+        }
+
+        // ===== RECEITAS =====
+        function adicionarReceita() {
+            if (!validarFormularioReceita()) return;
+
+            const receita = {
+                fonte: document.getElementById('fonteReceita').value.trim(),
+                valor: parseFloat(document.getElementById('valorReceita').value),
+                decimoTerceiro: document.getElementById('decimoTerceiro').checked,
+                decimoQuarto: document.getElementById('decimoQuarto').checked,
+                ferias: document.getElementById('feriasRemuneradas').checked
+            };
+
+            if (appState.editandoIndex >= 0 && appState.editandoTipo === 'receita') {
+                appState.receitas[appState.editandoIndex] = receita;
+                cancelarEdicaoReceita();
+            } else {
+                appState.receitas.push(receita);
+            }
+
+            limparFormularioReceita();
+            atualizarTabelaReceitas();
+            calcularResumo();
+            salvarDados();
+        }
+
+        function validarFormularioReceita() {
+            let valido = true;
+            const campos = ['fonteReceita', 'valorReceita'];
+            
+            campos.forEach(campo => {
+                const elemento = document.getElementById(campo);
+                const errorDiv = document.getElementById(`${campo}-error`);
+                
+                if (!elemento.value.trim()) {
+                    errorDiv.textContent = 'Campo obrigatório';
+                    valido = false;
+                } else if (campo === 'valorReceita' && parseFloat(elemento.value) <= 0) {
+                    errorDiv.textContent = 'Valor deve ser positivo';
+                    valido = false;
+                } else if (campo === 'fonteReceita' && verificarDuplicataReceita(elemento.value.trim())) {
+                    errorDiv.textContent = 'Já existe uma receita com esta fonte';
+                    valido = false;
+                } else {
+                    errorDiv.textContent = '';
+                }
+            });
+
+            return valido;
+        }
+
+        function verificarDuplicataReceita(fonte) {
+            return appState.receitas.some((rec, index) => 
+                rec.fonte.toLowerCase() === fonte.toLowerCase() && 
+                (appState.editandoIndex < 0 || index !== appState.editandoIndex)
+            );
+        }
+
+        function calcularReceitaAnual(receita) {
+            let anual = receita.valor * 12;
+            if (receita.decimoTerceiro) anual += receita.valor;
+            if (receita.decimoQuarto) anual += receita.valor;
+            if (receita.ferias) anual += receita.valor / 3; // 1/3 das férias
+            return anual;
+        }
+
+        function limparFormularioReceita() {
+            document.getElementById('receitaForm').reset();
+            const errors = document.querySelectorAll('#receitas .validation-message');
+            errors.forEach(error => error.textContent = '');
+        }
+
+        function editarReceita(index) {
+            const receita = appState.receitas[index];
+            document.getElementById('fonteReceita').value = receita.fonte;
+            document.getElementById('valorReceita').value = receita.valor;
+            document.getElementById('decimoTerceiro').checked = receita.decimoTerceiro;
+            document.getElementById('decimoQuarto').checked = receita.decimoQuarto;
+            document.getElementById('feriasRemuneradas').checked = receita.ferias;
+            
+            appState.editandoIndex = index;
+            appState.editandoTipo = 'receita';
+            
+            document.getElementById('btnAddReceita').textContent = 'Atualizar Receita';
+            document.getElementById('btnCancelReceita').style.display = 'inline-block';
+        }
+
+        function cancelarEdicaoReceita() {
+            appState.editandoIndex = -1;
+            appState.editandoTipo = '';
+            limparFormularioReceita();
+            document.getElementById('btnAddReceita').textContent = 'Adicionar Receita';
+            document.getElementById('btnCancelReceita').style.display = 'none';
+        }
+
+        function excluirReceita(index) {
+            if (confirm('Tem certeza que deseja excluir esta receita?')) {
+                appState.receitas.splice(index, 1);
+                atualizarTabelaReceitas();
+                calcularResumo();
+                salvarDados();
+            }
+        }
+
+        function atualizarTabelaReceitas() {
+            const tbody = document.getElementById('receitasTable');
+            tbody.innerHTML = '';
+            
+            let totalMensal = 0;
+            let totalAnual = 0;
+            
+            appState.receitas.forEach((receita, index) => {
+                const anual = calcularReceitaAnual(receita);
+                totalMensal += receita.valor;
+                totalAnual += anual;
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${receita.fonte}</td>
+                    <td>${formatarDinheiro(receita.valor)}</td>
+                    <td>${receita.decimoTerceiro ? '✅' : '❌'}</td>
+                    <td>${receita.decimoQuarto ? '✅' : '❌'}</td>
+                    <td>${receita.ferias ? '✅' : '❌'}</td>
+                    <td>${formatarDinheiro(anual)}</td>
+                    <td class="action-buttons">
+                        <button class="btn-outline btn-icon" onclick="editarReceita(${index})" title="Editar">✏️</button>
+                        <button class="btn-outline btn-icon" onclick="excluirReceita(${index})" title="Excluir">🗑️</button>
+                    </td>
+                `;
+            });
+            
+            document.getElementById('totalReceitaMensalTable').textContent = formatarDinheiro(totalMensal);
+            document.getElementById('totalReceitaAnualTable').textContent = formatarDinheiro(totalAnual);
+        }
+
+        // ===== FUNÇÕES AUXILIARES =====
+        function atualizarTodasTabelas() {
+            atualizarTabelaInvestimentos();
+            atualizarTabelaDividas();
+            atualizarTabelaBens();
+            atualizarTabelaReceitas();
+        }
+
+        function cancelarTodasEdicoes() {
+            cancelarEdicaoInvestimento();
+            cancelarEdicaoDivida();
+            cancelarEdicaoBem();
+            cancelarEdicaoReceita();
+        }
+
+        function calcularResumo() {
+            const totalInvestimentos = appState.investimentos.reduce((sum, inv) => sum + inv.valor, 0);
+            const totalDividas = appState.dividas.reduce((sum, div) => sum + div.valor, 0);
+            const totalBens = appState.bens.reduce((sum, bem) => sum + bem.valor, 0);
+            const totalReceitaAnual = appState.receitas.reduce((sum, rec) => sum + calcularReceitaAnual(rec), 0);
+            const patrimonioLiquido = totalBens + totalInvestimentos - totalDividas;
+
+            document.getElementById('totalInvestimentos').textContent = formatarDinheiro(totalInvestimentos);
+            document.getElementById('totalDividas').textContent = formatarDinheiro(totalDividas);
+            document.getElementById('totalBens').textContent = formatarDinheiro(totalBens);
+            document.getElementById('receitaAnual').textContent = formatarDinheiro(totalReceitaAnual);
+            
+            const patrimonioElement = document.getElementById('patrimonioLiquido');
+            patrimonioElement.textContent = `Patrimônio Líquido: ${formatarDinheiro(patrimonioLiquido)}`;
+            patrimonioElement.className = `patrimonio-liquido ${patrimonioLiquido >= 0 ? 'summary-positive' : 'summary-negative'}`;
+        }
+
+        // ===== NAVEGAÇÃO =====
+        function voltarPagina() {
+            if (confirm('Tem certeza que deseja voltar? Os dados serão salvos automaticamente.')) {
+                window.location.href = 'welcome.html';
+            }
+        }
+
+        function proximaPagina() {
+            if (!validarCompletude()) {
+                alert('Por favor, adicione pelo menos um item em cada seção antes de prosseguir.');
+                return;
+            }
+
+            // Simular loading
+            const btnProximo = document.getElementById('btnProximo');
+            btnProximo.classList.add('loading');
+            btnProximo.textContent = 'Salvando...';
+
+            setTimeout(() => {
+                salvarDados();
+                window.location.href = 'step2-potes.html';
+            }, 1000);
+        }
+
+        function validarCompletude() {
+            return appState.investimentos.length > 0 && 
+                   appState.dividas.length > 0 && 
+                   appState.bens.length > 0 && 
+                   appState.receitas.length > 0;
+        }
+    </script>
+</body>
+</html>
